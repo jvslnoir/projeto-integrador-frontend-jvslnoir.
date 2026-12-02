@@ -3,90 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>www.modernclub.com</title>
-</head> 
-<link rel="stylesheet" href="style.css">
+    <meta name="description" content="Modern Club: catálogo de moda premium com peças selecionadas.">
+    <title>Modern Club | Moda Premium</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
 <body>
-    <header>
-        <h1>Modern Club</h1>
+    <header class="site-header" id="inicio">
+        <a class="logo" href="#inicio" aria-label="Modern Club - início">MODERN CLUB</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav class="nav" id="menu-principal" aria-label="Navegação principal">
+            <ul class="nav-list">
+                <li><a class="ativo" href="#inicio">Início</a></li>
+                <li class="dropdown">
+                    <a href="#colecao">Coleção</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#colecao">Ver produtos</a></li>
+                        <li><a href="#marcas">Marcas</a></li>
+                    </ul>
+                </li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#novidades">Novidades</a></li>
+            </ul>
+        </nav>
     </header>
+
     <main>
-        <section>
-            <h2>Sobre a Modern Club</h2>
-            <img src="ItensHTML/item 5.png" alt="Sobre a Modern Club" width="1080" height="1080">
-            <h2> Vitrine ModernClub</h2>
-            <video src="ItensHTML/videohtml.mp4" controls width="1080" height="600sss"></video>
+        <section class="hero" id="sobre">
+            <div class="hero-copy">
+                <p class="eyebrow">ESTILO • QUALIDADE • EXCLUSIVIDADE</p>
+                <h1>Modern Club</h1>
+                <p>Uma seleção de moda premium para quem valoriza design, autenticidade e qualidade em cada detalhe.</p>
+                <a class="button-link" href="#colecao">Explorar coleção</a>
+            </div>
+            <img src="ItensHTML/item%205.png" alt="Imagem de apresentação da identidade visual da Modern Club" class="hero-image">
+        </section>
 
-            
-            <h2>Coleção em destaque</h2>
-            <div class="produto">
-                <img src="ItensHTML/item 3.jpeg" alt="Shorts" width="500" height="600">
-                <h3>Sundek</h3>
-                <p>Shorts Sundek é uma marca de roupas de praia conhecida por seus designs coloridos e vibrantes. Fundada na década de 1950, a marca se tornou um ícone da moda praiana, oferecendo uma ampla variedade de shorts, sungas e acessórios para homens e mulheres. Os produtos da Sundek são reconhecidos por sua qualidade, conforto e estilo descontraído, sendo populares entre os surfistas e amantes do verão em todo o mundo.</p>
-                <p>Preço: R$ 540,00</p>
-            </div>  
-
-            <div class="produto">
-                <img src="ItensHTML/item 4.jpeg" alt="Tenis" width="500" height="600">
-                <h3>Off White Vulcanized</h3>
-                <p>Os Tenis Off White são calçados esportivos de alta qualidade, projetados para oferecer conforto e suporte durante atividades físicas. Com tecnologia inovadora e materiais duráveis, os tenis refletem o estilo moderno e a excelência da marca. Popular entre atletas e entusiastas do esporte, os tenis Off White são uma escolha confiável para qualquer tipo de atividade física.</p>
-                <p>Preço: R$ 1000,00</p>
+        <section class="section" id="colecao">
+            <div class="section-heading">
+                <p class="eyebrow">CURADORIA MODERN CLUB</p>
+                <h2>Coleção em destaque</h2>
+                <p>Conheça algumas peças selecionadas do nosso catálogo.</p>
             </div>
 
-            <div class="produto">
-                <img src="ItensHTML/item 2.png" alt="boss" width="500" height="600">
-                <h3>Hugo Boss</h3>
-                <p>A Camisa Hugo Boss é uma peça de vestuário elegante e sofisticada, conhecida por sua qualidade excepcional e design refinado. Fabricada com materiais premium, a camisa oferece conforto e durabilidade, sendo ideal para ocasiões formais e profissionais. Com cortes modernos e atenção aos detalhes, a Camisa Hugo Boss é uma escolha popular entre aqueles que buscam estilo e classe.</p>
-                <p>Preço: R$ 450,00</p>
+            <div class="filters">
+                <label for="busca-produto">Buscar produto</label>
+                <input type="search" id="busca-produto" placeholder="Digite nome ou marca...">
+                <label for="filtro-marca">Filtrar por marca</label>
+                <select id="filtro-marca">
+                    <option value="todas">Todas as marcas</option>
+                    <option value="Sundek">Sundek</option>
+                    <option value="Off-White">Off-White</option>
+                    <option value="Hugo Boss">Hugo Boss</option>
+                    <option value="Armani">Armani</option>
+                </select>
             </div>
 
-            <div class="produto">
-                <img src="ItensHTML/item 1.png" alt="Armani" width="500" height="600">
-                <h3>Armani</h3>
-                <p>A Camisa Armani é uma peça de vestuário de luxo, reconhecida por seu design sofisticado e qualidade superior. Fabricada com materiais finos e atenção meticulosa aos detalhes, a camisa oferece conforto e elegância, sendo ideal para ocasiões formais e eventos especiais. Com cortes modernos e estilo atemporal, a Camisa Armani é uma escolha popular entre aqueles que valorizam moda e prestígio.</p>
-                <p>Preço: R$ 400,00</p>
+            <p class="summary" id="resumo-produtos" aria-live="polite">Carregando produtos...</p>
+            <div class="product-grid" id="lista-produtos" aria-label="Produtos do catálogo">
+                <article class="produto">
+                    <img src="ItensHTML/item%203.jpeg" alt="Shorts de praia da marca Sundek">
+                    <h3>Shorts Sundek</h3><p>Peça de praia com estilo descontraído.</p><p>R$ 540,00</p>
+                </article>
+                <article class="produto">
+                    <img src="ItensHTML/item%204.jpeg" alt="Tênis de estilo urbano Off-White">
+                    <h3>Tênis Off-White</h3><p>Calçado de visual contemporâneo.</p><p>R$ 1.000,00</p>
+                </article>
+                <article class="produto">
+                    <img src="ItensHTML/item%202.png" alt="Camisa social da marca Hugo Boss">
+                    <h3>Camisa Hugo Boss</h3><p>Camisa de visual elegante e versátil.</p><p>R$ 450,00</p>
+                </article>
+                <article class="produto">
+                    <img src="ItensHTML/item%201.png" alt="Camisa da marca Armani">
+                    <h3>Camisa Armani</h3><p>Peça clássica de estilo sofisticado.</p><p>R$ 400,00</p>
+                </article>
+            </div>
+            <button class="button-secondary" id="mostrar-todos" type="button" aria-pressed="false">Mostrar todos os produtos</button>
+        </section>
+
+        <section class="section" id="marcas">
+            <div class="section-heading">
+                <p class="eyebrow">MARCAS SELECIONADAS</p>
+                <h2>Marcas em destaque</h2>
+            </div>
+            <ul class="brand-list">
+                <li>Sundek</li><li>Off-White</li><li>Hugo Boss</li><li>Armani</li>
+            </ul>
+            <div class="table-wrap">
+                <table>
+                    <caption>Produtos e valores do catálogo demonstrativo</caption>
+                    <thead><tr><th scope="col">Produto</th><th scope="col">Marca</th><th scope="col">Preço</th></tr></thead>
+                    <tbody>
+                        <tr><td>Shorts de praia</td><td>Sundek</td><td>R$ 540,00</td></tr>
+                        <tr><td>Tênis urbano</td><td>Off-White</td><td>R$ 1.000,00</td></tr>
+                        <tr><td>Camisa social</td><td>Hugo Boss</td><td>R$ 450,00</td></tr>
+                        <tr><td>Camisa clássica</td><td>Armani</td><td>R$ 400,00</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
+
+        <section class="section media-section">
+            <div class="section-heading">
+                <p class="eyebrow">VITRINE</p>
+                <h2>Conheça nossa proposta</h2>
+            </div>
+            <video controls preload="metadata" poster="ItensHTML/item%205.png">
+                <source src="ItensHTML/videohtml.mp4" type="video/mp4">
+                <source src="assets/videos/vitrine.webm" type="video/webm">
+                Seu navegador não suporta vídeo HTML5.
+            </video>
+            <!-- preload="metadata" carrega apenas informações básicas do vídeo, economizando dados antes da reprodução. -->
+        </section>
+
+        <section class="section chart-section">
+            <div class="section-heading">
+                <p class="eyebrow">VISÃO DO CATÁLOGO</p>
+                <h2>Distribuição de produtos por marca</h2>
+                <p>Representação ilustrativa da quantidade de itens cadastrados por marca.</p>
+            </div>
+            <svg class="brand-chart" viewBox="0 0 600 230" role="img" aria-labelledby="chart-title chart-desc">
+                <title id="chart-title">Produtos por marca</title>
+                <desc id="chart-desc">Gráfico ilustrativo com quatro marcas e um produto para cada uma.</desc>
+                <line x1="40" y1="190" x2="570" y2="190" class="chart-axis"/>
+                <g class="chart-bars">
+                    <rect x="80" y="70" width="65" height="120" rx="4"/><rect x="205" y="70" width="65" height="120" rx="4"/>
+                    <rect x="330" y="70" width="65" height="120" rx="4"/><rect x="455" y="70" width="65" height="120" rx="4"/>
+                </g>
+                <g class="chart-labels">
+                    <text x="112" y="210">Sundek</text><text x="237" y="210">Off-White</text>
+                    <text x="362" y="210">Hugo Boss</text><text x="487" y="210">Armani</text>
+                </g>
+                <g class="chart-values"><text x="112" y="58">1</text><text x="237" y="58">1</text><text x="362" y="58">1</text><text x="487" y="58">1</text></g>
+            </svg>
+        </section>
+
+        <section class="section signup" id="novidades">
+            <div class="section-heading">
+                <p class="eyebrow">LISTA EXCLUSIVA</p>
+                <h2>Fique por dentro das novidades</h2>
+                <p>Cadastre-se para receber atualizações do catálogo.</p>
+            </div>
+            <form id="form-novidades">
+                <fieldset>
+                    <legend>Seus dados</legend>
+                    <label for="nome-cliente">Nome</label>
+                    <input type="text" id="nome-cliente" name="nome" autocomplete="name" required minlength="2">
+                    <label for="email-cliente">E-mail</label>
+                    <input type="email" id="email-cliente" name="email" autocomplete="email" required>
+                    <label for="telefone-cliente">Telefone</label>
+                    <input type="tel" id="telefone-cliente" name="telefone" placeholder="(83) 99999-9999" pattern="\\(?[0-9]{2}\\)?\\s?[0-9]{4,5}-?[0-9]{4}" title="Informe um telefone com DDD.">
+                </fieldset>
+                <fieldset>
+                    <legend>Suas preferências</legend>
+                    <label for="marca-favorita">Marca favorita</label>
+                    <select id="marca-favorita" name="marca" required>
+                        <option value="">Selecione uma marca</option>
+                        <option>Sundek</option><option>Off-White</option><option>Hugo Boss</option><option>Armani</option>
+                    </select>
+                    <label for="quantidade">Quantidade de peças de interesse</label>
+                    <input type="number" id="quantidade" name="quantidade" min="1" max="10" value="1" required>
+                </fieldset>
+                <button class="button-primary" type="submit">Cadastrar</button>
+                <p id="mensagem-form" class="form-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="section about-extra">
+            <h2>Mais sobre a Modern Club</h2>
+            <p>A Modern Club é um catálogo demonstrativo de moda premium, desenvolvido como projeto acadêmico para apresentar produtos, marcas e uma experiência simples de navegação.</p>
+            <p>Conheça também referências de moda nos sites oficiais: <a href="https://www.armani.com/" target="_blank" rel="noopener noreferrer">Armani</a> e <a href="https://www.hugoboss.com/" target="_blank" rel="noopener noreferrer">Hugo Boss</a>.</p>
+        </section>
     </main>
-    <section>
-        <h2>Fique por dentro das novidades</h2>
-        <form>
-            <fieldset>
-                <legend>Inscreva-se para receber novos catalogos!</legend>
 
-                <label for="nome-cliente">Nome:</label>
-                <input type="text" id="nome-cliente" name="nome-cliente" required>
-
-                <label for="email-cliente">Email:</label>
-                <input type="email" id="email-cliente" name="email-cliente" required>
-                
-                <label for="telefone-cliente">Telefone:</label>
-                <input type="tel" id="telefone-cliente" name="telefone-cliente" pattern="^\(\d{2}\)\s?\d{4,5}-?\d{4}" title="Formato: (XX) XXXXX-XXXX" required>
-            </fieldset>
-
-            <fieldset>
-                <legend>Suas preferências</legend>
-                <label for="marca-favorita">Marca favorita:</label>
-                <select id="marca-favorita" name="marca-favorita" required>
-                    <option value="">Selecione uma marca</option>
-                    <option value="sundek">Sundek</option>
-                    <option value="off-white">Off White</option>
-                    <option value="hugo-boss">Hugo Boss</option>
-                    <option value="armani">Armani</option>
-                </select>
-
-                <label for="qntd-peças">Quantidade de peças:</label>
-                <input type="number" id="qntd-peças" name="qntd-peças" min="1" max="10" required>
-            </fieldset>
-
-            <button type="submit">Cadastrar</button>
-
-        </form>
-    </section>
-    <footer><p>© 2026 Modern Club</p></footer>
-
+    <footer class="site-footer">
+        <p>© 2026 Modern Club. Projeto acadêmico.</p>
+        <a href="#inicio">Voltar ao topo</a>
+        <p>Desenvolvido por João Vitor dos Santos Lima • GitHub: <a href="https://github.com/jvslnoir" target="_blank" rel="noopener noreferrer">jvslnoir</a></p>
+    </footer>
 </body>
-    
-
 </html>
-
